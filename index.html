@@ -7,20 +7,7 @@
 <meta name="theme-color" content="#a84f2e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script>
-window.pdfjsLibPromise = import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.mjs").then(
-  (module) => {
-    window.pdfjsLib = module;
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.mjs";
-    return window.pdfjsLib;
-  },
-  (err) => {
-    console.error("Failed to load PDF.js:", err);
-    throw err;
-  }
-);
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
   :root {
     --paper: #faf7f2;
@@ -748,12 +735,12 @@ window.pdfjsLibPromise = import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4
 <input type="file" id="jsonInput" accept="application/json,.json">
 
 <script>
-window.pdfjsLibPromise.then(() => {
-  (function () {
-    "use strict";
-    const pdfjsLib = window.pdfjsLib;
+(function () {
+  "use strict";
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-    // ---------- state ----------
+  // ---------- state ----------
   let pdfDoc = null;
   let docTitle = "";
   let docSize = 0;
@@ -1719,10 +1706,7 @@ window.pdfjsLibPromise.then(() => {
       showToast("Opening " + file.name + "…");
       const buf = await file.arrayBuffer();
       origBytes = new Uint8Array(buf.slice(0)); // keep a copy; pdf.js detaches its buffer
-      const doc = await pdfjsLib.getDocument({
-        data: buf,
-        isEvalSupported: false
-      }).promise;
+      const doc = await pdfjsLib.getDocument({ data: buf }).promise;
 
       resetViewer();
       mode = "pdf";
@@ -2533,8 +2517,7 @@ window.pdfjsLibPromise.then(() => {
 
   // go
   initFolder();
-  })();
-});
+})();
 </script>
 </body>
 </html>

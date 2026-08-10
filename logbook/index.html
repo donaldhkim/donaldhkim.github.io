@@ -93,8 +93,10 @@
   }
 
   .menu-wrap { position: relative; }
+  /* fixed, not absolute: the toolbar scrolls horizontally on narrow screens,
+     and an overflow ancestor would clip an absolutely-positioned dropdown */
   .menu {
-    position: absolute; top: calc(100% + 6px); right: 0;
+    position: fixed; top: 64px; right: 20px;
     background: var(--card); border: 1px solid var(--line);
     border-radius: 12px; box-shadow: var(--shadow-lg);
     padding: 6px; min-width: 240px; display: none; z-index: 50;
@@ -259,7 +261,7 @@
   <div class="brand">
     <span class="mark">m</span>
     <h1>Logbook</h1>
-    <span class="tag" id="verTag" title="Build version — tells you which copy is live">Progress · L5</span>
+    <span class="tag" id="verTag" title="Build version — tells you which copy is live">Progress · L6</span>
   </div>
   <div class="top-mid">
     <select class="proj-sel" id="projSel" title="Switch project"></select>
@@ -1195,7 +1197,16 @@
 
   // ---------- export / import ----------
   const exportMenu = $("exportMenu");
-  $("exportBtn").addEventListener("click", (e) => { e.stopPropagation(); exportMenu.classList.toggle("open"); });
+  $("exportBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = !exportMenu.classList.contains("open");
+    if (willOpen) {
+      const r = $("exportBtn").getBoundingClientRect();
+      exportMenu.style.top = (r.bottom + 6) + "px";
+      exportMenu.style.right = Math.max(8, window.innerWidth - r.right) + "px";
+    }
+    exportMenu.classList.toggle("open");
+  });
   document.addEventListener("click", () => exportMenu.classList.remove("open"));
 
   $("expMd").addEventListener("click", () => {

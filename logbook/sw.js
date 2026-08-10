@@ -1,5 +1,5 @@
 /* Logbook service worker — offline shell, scoped to /logbook/ */
-const CACHE = "logbook-v4";
+const CACHE = "logbook-v5";
 const ASSETS = ["./", "./index.html", "./icon.svg"];
 
 self.addEventListener("install", (e) => {

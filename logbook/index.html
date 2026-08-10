@@ -259,7 +259,7 @@
   <div class="brand">
     <span class="mark">m</span>
     <h1>Logbook</h1>
-    <span class="tag" id="verTag" title="Build version — tells you which copy is live">Progress · L4</span>
+    <span class="tag" id="verTag" title="Build version — tells you which copy is live">Progress · L5</span>
   </div>
   <div class="top-mid">
     <select class="proj-sel" id="projSel" title="Switch project"></select>
@@ -294,6 +294,29 @@
 </header>
 
 <div class="wrap">
+
+  <div class="setup" id="bootCard" style="display:none">
+    <h2>Logbook</h2>
+    <div class="sub">Checking your sync folder…</div>
+  </div>
+
+  <div class="setup" id="welcomeCard" style="display:none">
+    <h2>Welcome back</h2>
+    <div class="sub">
+      This browser doesn't have your logbook yet. Browsers keep folder permissions
+      separately, so each one needs to be pointed at your synced folder once —
+      your entries themselves live in the folder, not in the browser.
+    </div>
+    <div style="display:flex; flex-direction:column; gap:9px;">
+      <button class="btn primary" id="welcomeConnect">Connect my sync folder</button>
+      <button class="btn" id="welcomeImport">Import a backup file (.json)</button>
+      <button class="btn" id="welcomeNew">Start a brand-new project instead</button>
+    </div>
+    <div class="sub" id="welcomeNote" style="margin:16px 0 0; font-size:12px;">
+      Pick the same iCloud / Google Drive folder you used before — Logbook will
+      find <b>logbook.json</b> inside it and pull everything back.
+    </div>
+  </div>
 
   <div class="setup" id="setupCard" style="display:none">
     <h2 id="setupTitle">New project</h2>
@@ -792,6 +815,9 @@
   // computer would invent duplicates before the folder file arrives
   function maybePreload() {
     if (state.projects.length) return;
+    // Never seed on a browser that hasn't seen the folder yet — a placeholder
+    // project would later collide with the real one during the merge.
+    if (folderState !== "connected") return;
     const t = now();
     const p = {
       id: "pw", name: "Writing", start: todayISO(), end: null, unit: "words", metaT: t,
@@ -841,8 +867,8 @@
   function openSetup(mode) {
     setupMode = mode;
     const p = active();
+    hideCards();
     $("setupCard").style.display = "block";
-    $("dash").style.display = "none";
     $("setupTitle").textContent = mode === "edit" ? "Project settings" : "New project";
     $("setupSave").textContent = mode === "edit" ? "Save settings" : "Create project";
     $("setupCancel").style.display = state.projects.length ? "inline-flex" : "none";
@@ -852,9 +878,7 @@
     $("setEnd").value = mode === "edit" && p && p.end ? p.end : "";
     $("setUnit").value = mode === "edit" && p ? (p.unit || "words") : "words";
   }
-  $("setupCancel").addEventListener("click", () => {
-    $("setupCard").style.display = "none"; $("dash").style.display = "block";
-  });
+  $("setupCancel").addEventListener("click", () => { renderAll(); });
   $("setupSave").addEventListener("click", () => {
     const name = $("setName").value.trim() || "My project";
     const start = $("setStart").value;
@@ -1221,10 +1245,34 @@
   });
 
   // ---------- render ----------
+  function hideCards() {
+    $("bootCard").style.display = "none";
+    $("welcomeCard").style.display = "none";
+    $("setupCard").style.display = "none";
+    $("dash").style.display = "none";
+  }
+  function showWelcome() {
+    hideCards();
+    $("welcomeCard").style.display = "block";
+    if (!supportsFS) {
+      $("welcomeConnect").style.display = "none";
+      $("welcomeNote").innerHTML = "This browser can't open folders directly (that needs " +
+        "<b>Chrome</b> or <b>Edge</b>). Use <b>Import a backup file</b> here, and export " +
+        "a fresh backup from your main browser when you want to catch up.";
+    }
+  }
+  $("welcomeConnect").addEventListener("click", connectFolder);
+  $("welcomeImport").addEventListener("click", () => $("jsonInput").click());
+  $("welcomeNew").addEventListener("click", () => openSetup("create"));
+
   function renderAll() {
     renderProjSel();
-    if (!active()) { openSetup("create"); return; }
-    $("setupCard").style.display = "none";
+    if (!active()) {
+      if (!state.projects.length && folderState !== "connected") showWelcome();
+      else openSetup("create");
+      return;
+    }
+    hideCards();
     $("dash").style.display = "block";
     const p = active();
     if (!selectedDate) selectedDate = clampSelectable(p, todayISO());
@@ -1254,8 +1302,9 @@
 
   // ---------- go ----------
   restoreLocal();
-  renderAll();
-  initFolder();      // merges the folder copy, then preloads only if truly empty
+  if (state.projects.length) renderAll();
+  else { hideCards(); $("bootCard").style.display = "block"; }  // don't flash "New project"
+  initFolder();      // merges the folder copy, then decides what to show
 })();
 </script>
 </body>

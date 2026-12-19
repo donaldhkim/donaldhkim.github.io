@@ -3831,3 +3831,14 @@ html.no-csstransitions .hero-content {
     grid-template-columns: 1fr;
   }
 }
+
+/* -------------------------------------------------------------------
+ * ## next-section (down) button, stacked above back-to-top
+ * ------------------------------------------------------------------- */
+.ss-go-top a.ss-go-next {
+  margin-bottom: 1.2rem;
+}
+
+.ss-go-top a.ss-go-next.is-hidden {
+  display: none;
+}

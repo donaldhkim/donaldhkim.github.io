@@ -3965,19 +3965,16 @@ html.no-csstransitions .hero-content {
   }
   .hero-content {
     padding-top: 10rem;
-    padding-bottom: 13rem;
+    padding-bottom: 10.4rem;
   }
   .hero-content .hero-social {
-    position: absolute;
-    left: 0;
-    bottom: 4.6rem;
-    margin: 0;
-    padding: 0 2.4rem;
+    margin-top: 2.4rem;
+    margin-bottom: 0;
   }
   .hero-scroll {
     left: auto;
     right: 2.4rem;
-    bottom: 3rem;
+    bottom: 2.4rem;
   }
   .hero-scroll::after {
     display: none;

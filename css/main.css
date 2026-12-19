@@ -4003,4 +4003,5 @@ html.no-csstransitions .hero-content {
 @media screen and (max-width:800px) {
   .hero-name { font-size: 1.2rem; letter-spacing: .3em; margin-bottom: .6rem; }
   .hero-content h1 { padding-top: 0; }
+  .hero-content h1::before { display: none; }
 }

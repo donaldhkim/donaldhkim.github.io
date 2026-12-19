@@ -328,7 +328,7 @@
         ssAOS();
         ssAlertBoxes();
         ssSmoothScroll();
-        ssBackToTop();
+        // ssBackToTop(); visibility now handled in next-section.js
 
     })();
 

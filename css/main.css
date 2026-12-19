@@ -3935,7 +3935,7 @@ html.no-csstransitions .hero-content {
 }
 
 /* -------------------------------------------------------------------
- * ## mobile hero: fit the visible screen, clear "scroll down" button
+ * ## mobile hero: fit the visible screen, chair higher, links + button at the bottom
  * ------------------------------------------------------------------- */
 @keyframes hero-nudge {
   0%, 100% { transform: translateY(0); }
@@ -3947,17 +3947,42 @@ html.no-csstransitions .hero-content {
     height: 100vh;
     height: 100svh;
     min-height: 52rem;
+    background: #120c08 url(../images/hero-bg-3000.jpg) no-repeat !important;
+    background-size: auto 128% !important;
+    background-position: 62% 100% !important;
+  }
+  .parallax-mirror {
+    display: none !important;
+  }
+  .s-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 62%;
+    background: linear-gradient(to top, rgba(10, 7, 5, 0.85) 0%, rgba(10, 7, 5, 0.55) 55%, rgba(10, 7, 5, 0) 100%);
+    pointer-events: none;
+  }
+  .s-hero .hero-content,
+  .s-hero .hero-scroll {
+    z-index: 2;
   }
   .hero-content {
-    padding-top: 12rem;
-    padding-bottom: 14rem;
+    padding-top: 10rem;
+    padding-bottom: 13rem;
   }
-  .hero-scroll,
+  .hero-content .hero-social {
+    position: absolute;
+    left: 0;
+    bottom: 4.6rem;
+    margin: 0;
+    padding: 0 2.4rem;
+  }
   .hero-scroll {
-    right: auto;
-    left: 50%;
-    bottom: 3.2rem;
-    transform: translateX(-50%);
+    left: auto;
+    right: 2.4rem;
+    bottom: 3rem;
   }
   .hero-scroll::after {
     display: none;
@@ -3978,7 +4003,6 @@ html.no-csstransitions .hero-content {
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll .scroll-link { animation: none; }
 }
-
 /* hero name and one-line role */
 .hero-name {
   font-family: "Gothic A1", sans-serif;

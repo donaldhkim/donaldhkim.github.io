@@ -3836,9 +3836,47 @@ html.no-csstransitions .hero-content {
  * ## next-section (down) button, stacked above back-to-top
  * ------------------------------------------------------------------- */
 .ss-go-top a.ss-go-next {
-  margin-bottom: 1.2rem;
+  margin-top: 1.2rem;
 }
 
 .ss-go-top a.ss-go-next.is-hidden {
   display: none;
+}
+
+/* -------------------------------------------------------------------
+ * ## Arrocore section: chevron watermark
+ * ------------------------------------------------------------------- */
+.company-block {
+  position: relative;
+  overflow: hidden;
+}
+
+.company-block > .row {
+  position: relative;
+  z-index: 1;
+}
+
+.company-block__watermark {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 4rem;
+  width: 40rem;
+  max-width: 45%;
+  height: auto;
+  opacity: .09;
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media screen and (max-width:800px) {
+  .company-block__watermark {
+    width: 30rem;
+    max-width: 70%;
+    top: 0;
+    right: -8%;
+    transform: none;
+    opacity: .06;
+  }
 }

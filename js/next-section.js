@@ -64,6 +64,18 @@
         go(prevTarget());
     });
 
+    // Phones: the arrows fade out after a moment without scrolling, so they
+    // don't sit on top of text while reading. Any scroll or touch brings them back.
+    const phone = window.matchMedia('(max-width: 800px)');
+    let idleTimer = null;
+    function wake() {
+        $wrap.removeClass('is-idle');
+        clearTimeout(idleTimer);
+        if (phone.matches) idleTimer = setTimeout(function () { $wrap.addClass('is-idle'); }, 2500);
+    }
+
     $(window).on('scroll resize load', update);
+    $(window).on('scroll touchstart', wake);
+    $wrap.on('click', 'a', wake);
     update();
 })(jQuery);

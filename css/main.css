@@ -3937,11 +3937,6 @@ html.no-csstransitions .hero-content {
 /* -------------------------------------------------------------------
  * ## mobile hero: fit the visible screen, chair higher, links + button at the bottom
  * ------------------------------------------------------------------- */
-@keyframes hero-nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
-}
-
 @media screen and (max-width:800px) {
   .s-hero {
     height: 100vh;
@@ -3990,19 +3985,10 @@ html.no-csstransitions .hero-content {
   .hero-scroll .scroll-link {
     height: 5.6rem;
     width: 5.6rem;
-    background-color: #f9861a;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    animation: hero-nudge 2s ease-in-out infinite;
-  }
-  .hero-scroll .scroll-link svg {
-    height: 1.6rem;
-    width: 1.6rem;
+    background-color: #000000;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-scroll .scroll-link { animation: none; }
-}
 /* hero name and one-line role */
 .hero-name {
   font-family: "Gothic A1", sans-serif;
@@ -4011,19 +3997,10 @@ html.no-csstransitions .hero-content {
   letter-spacing: .4em;
   text-transform: uppercase;
   color: #f9861a;
-  margin-bottom: 2.4rem;
-}
-
-.hero-role {
-  font-size: 1.9rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.78);
-  max-width: 56rem;
-  margin-top: 2.4rem;
-  margin-bottom: 4rem;
+  margin-bottom: .8rem;
 }
 
 @media screen and (max-width:800px) {
-  .hero-name { font-size: 1.2rem; letter-spacing: .3em; margin-bottom: 1.6rem; }
-  .hero-role { font-size: 1.6rem; margin-top: 1.6rem; margin-bottom: 2.8rem; }
+  .hero-name { font-size: 1.2rem; letter-spacing: .3em; margin-bottom: .6rem; }
+  .hero-content h1 { padding-top: 0; }
 }

@@ -3612,3 +3612,222 @@ html.no-csstransitions .hero-content {
     max-width: 240px;
   }
 }
+
+/* -------------------------------------------------------------------
+ * ## about: story grid (replaces the old side panel)
+ * ------------------------------------------------------------------- */
+.s-about__section--profile {
+  padding-top: 20rem;
+  padding-bottom: 8rem;
+  min-height: 0;
+}
+
+.s-about__section--profile::before {
+  display: none;
+}
+
+.s-about__section--profile .section-intro {
+  margin-bottom: 6rem;
+}
+
+.story-grid .column:nth-child(2n + 1) {
+  padding-right: 40px;
+}
+
+.story-grid .column:nth-child(2n + 2) {
+  padding-left: 40px;
+}
+
+.story {
+  padding-top: 3.2rem;
+  padding-bottom: 2.4rem;
+  border-top: 1px solid #d6dcdb;
+}
+
+.story__num {
+  display: block;
+  font-family: "Gothic A1", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .3rem;
+  color: #f9861a;
+  margin-bottom: 1.2rem;
+}
+
+.story__title {
+  margin-top: 0;
+  margin-bottom: 1.6rem;
+}
+
+.degrees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 4rem;
+  background-color: #f6f4f1;
+}
+
+.degree {
+  flex: 1 1 0;
+  min-width: 220px;
+  padding: 3.2rem 3.6rem;
+  border-left: 3px solid #f9861a;
+}
+
+.degree + .degree {
+  border-left: 1px solid #e2ddd6;
+}
+
+.degree__name {
+  display: block;
+  font-family: "Martel", serif;
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.5;
+  color: #000000;
+}
+
+.degree__school {
+  display: block;
+  font-family: "Gothic A1", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: .1rem;
+  color: #7e7e7e;
+  margin-top: .4rem;
+}
+
+@media screen and (max-width:1200px) {
+  .story-grid .column:nth-child(2n + 1) { padding-right: 30px; }
+  .story-grid .column:nth-child(2n + 2) { padding-left: 30px; }
+}
+
+@media screen and (max-width:800px) {
+  .s-about__section--profile {
+    padding-top: 16rem;
+  }
+  .story-grid .column:nth-child(n) {
+    padding: 0 16px;
+  }
+  .degree,
+  .degree + .degree {
+    flex-basis: 100%;
+    border-left: 3px solid #f9861a;
+    padding: 2.4rem 2.8rem;
+  }
+  .degree + .degree {
+    border-top: 1px solid #e2ddd6;
+  }
+}
+
+@media screen and (max-width:600px) {
+  .story-grid .column:nth-child(n) { padding: 0 10px; }
+}
+
+@media screen and (max-width:400px) {
+  .story-grid .column:nth-child(n) { padding: 0; }
+}
+
+/* -------------------------------------------------------------------
+ * ## contact: "Want to connect?" refresh
+ * ------------------------------------------------------------------- */
+.connect {
+  align-items: flex-start;
+}
+
+.connect .section-intro {
+  margin-bottom: 3.2rem;
+}
+
+.connect .subhead {
+  margin-bottom: 3.2rem;
+}
+
+.connect__lead {
+  font-size: 1.8rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 42rem;
+  margin-bottom: 4rem;
+}
+
+.btn.connect__btn {
+  display: inline-block;
+  width: auto;
+  padding: 0 4.8rem;
+  margin-bottom: 4rem;
+}
+
+.btn.connect__btn:hover,
+.btn.connect__btn:focus {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  margin-top: 1rem;
+}
+
+.connect-tile {
+  position: relative;
+  display: block;
+  padding: 2.4rem 5.6rem 2.4rem 2.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.connect-tile:first-child {
+  grid-column: 1 / -1;
+}
+
+.connect-tile:hover,
+.connect-tile:focus {
+  border-color: #f9861a;
+  background-color: rgba(249, 134, 26, 0.08);
+  color: #ffffff;
+}
+
+.connect-tile__label {
+  display: block;
+  font-family: "Gothic A1", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: .25rem;
+  text-transform: uppercase;
+  color: #f9861a;
+  margin-bottom: .6rem;
+}
+
+.connect-tile__value {
+  display: block;
+  font-size: 1.9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.connect-tile__arrow {
+  position: absolute;
+  top: 50%;
+  right: 2.4rem;
+  margin-top: -9px;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color .2s ease, transform .2s ease;
+}
+
+.connect-tile:hover .connect-tile__arrow,
+.connect-tile:focus .connect-tile__arrow {
+  color: #f9861a;
+  transform: translate(2px, -2px);
+}
+
+@media screen and (max-width:800px) {
+  .connect-grid {
+    grid-template-columns: 1fr;
+  }
+}

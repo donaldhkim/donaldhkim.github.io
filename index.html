@@ -50,7 +50,7 @@
     <!-- CSS
     ================================================== -->
     <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/main.css?v=17">
+    <link rel="stylesheet" href="css/main.css?v=18">
     <link rel="stylesheet" href="css/vendor.css">
 
     <!-- script
@@ -521,17 +521,9 @@
                     <h3 class="subhead">Get In Touch</h3>
                     <h1 class="display-1">Want to connect?</h1>
                 </div>
-                <p class="connect__lead" data-aos="fade-up">Questions about the Doctor of Ministry program, Arrocore, or the books are always welcome.</p>
-                <a href="mailto:letstalk@donaldhkim.com" class="btn btn--primary connect__btn" data-aos="fade-up">Let's Talk</a>
-            </div>
+                <p class="connect__lead" data-aos="fade-up">Questions about the Doctor of Ministry program, Arrocore, or the books are always welcome. Send a note and I will reply by email.</p>
 
-            <div class="column large-7 tab-full">
-                <div class="connect-grid" data-aos="fade-up">
-                    <a class="connect-tile" href="mailto:contact@donaldhkim.com">
-                        <span class="connect-tile__label">Email</span>
-                        <span class="connect-tile__value">contact@<wbr>donaldhkim.com</span>
-                        <svg class="connect-tile__arrow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
+                <div class="connect-grid connect-grid--social" data-aos="fade-up">
                     <a class="connect-tile" href="https://www.linkedin.com/in/donaldhkim/" target="_blank" rel="noopener">
                         <span class="connect-tile__label">LinkedIn</span>
                         <span class="connect-tile__value">in/donaldhkim</span>
@@ -552,6 +544,27 @@
                         <span class="connect-tile__value">arrocore.com</span>
                         <svg class="connect-tile__arrow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
+                </div>
+            </div>
+
+            <div class="column large-7 tab-full">
+                <div class="cbox" data-aos="fade-up">
+                    <form class="cform" id="cform" action="https://arrocore.com/api/contact" method="post" novalidate>
+                        <div class="cf-row2">
+                            <label class="cf-field"><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+                            <label class="cf-field"><span>Your email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+                        </div>
+                        <label class="cf-field"><span>Your message</span><textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+                        <div class="cf-hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+                        <input type="hidden" name="started">
+                        <p class="cf-status" role="status" aria-live="polite"></p>
+                        <button class="btn btn--primary cf-send" type="submit">Send message</button>
+                    </form>
+                    <div class="cf-done" hidden>
+                        <span class="cf-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                        <h3>Thank you. Your message is on its way.</h3>
+                        <p>I will reply by email.</p>
+                    </div>
                 </div>
             </div>
         </div> <!-- end s-footer__main -->
@@ -619,6 +632,7 @@
     <script src="js/jquery-3.2.1.min.js"></script>
     <script src="js/plugins.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/contact.js?v=1"></script>
     <script src="js/next-section.js?v=3"></script>
 
 </body>

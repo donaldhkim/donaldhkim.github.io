@@ -4077,3 +4077,66 @@ h1.press-title {
     font-size: 1.2rem;
   }
 }
+
+/* -------------------------------------------------------------------
+ * ## contact form (Dec 2026): replaces email links
+ * ------------------------------------------------------------------- */
+.connect-grid--social { margin-top: 0; }
+.connect-grid--social .connect-tile:first-child { grid-column: auto; }
+.connect-grid--social .connect-tile { padding: 2rem 4.8rem 2rem 2.2rem; }
+.connect-grid--social .connect-tile__value { font-size: 1.7rem; }
+.cbox {
+  position: relative;
+  padding: 4rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(249, 134, 26, 0.10), rgba(255, 255, 255, 0.03) 45%);
+  box-shadow: 0 3rem 6rem -3rem rgba(0, 0, 0, 0.7);
+}
+.cform { display: grid; gap: 2rem; }
+.cf-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.cf-field { display: grid; gap: .8rem; margin: 0; }
+.cf-field span {
+  font-family: "Gothic A1", sans-serif;
+  font-size: 1.2rem; font-weight: 600; letter-spacing: .25rem; text-transform: uppercase;
+  color: #f9861a;
+}
+.s-footer .cf-field input,
+.s-footer .cf-field textarea {
+  width: 100%; margin: 0;
+  font-family: "Gothic A1", sans-serif; font-size: 1.7rem; line-height: 1.5; color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 6px;
+  padding: 1.4rem 1.6rem; height: auto;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.s-footer .cf-field textarea { min-height: 16rem; resize: vertical; }
+.s-footer .cf-field input:focus,
+.s-footer .cf-field textarea:focus {
+  outline: none; border-color: #f9861a; box-shadow: 0 0 0 3px rgba(249, 134, 26, 0.2); color: #ffffff;
+}
+.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-status { min-height: 1.4em; margin: 0; font-size: 1.5rem; color: rgba(255, 255, 255, 0.7); }
+.cf-status.err { color: #ff9a8a; }
+.btn.cf-send { justify-self: start; width: auto; padding: 0 4.8rem; margin: 0; cursor: pointer; }
+.btn.cf-send:hover, .btn.cf-send:focus { background-color: #ffffff; border-color: #ffffff; color: #000000; }
+.btn.cf-send[disabled] { opacity: .6; cursor: wait; }
+.cf-done { text-align: center; padding: 4rem 1rem; color: #ffffff; }
+.cf-done h3 { color: #ffffff; margin: 2rem 0 .8rem; }
+.cf-done p { color: rgba(255, 255, 255, 0.7); margin: 0; }
+.cf-check { display: inline-grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%; border: 1px solid #f9861a; background: rgba(249, 134, 26, 0.12); }
+.cf-check svg { width: 2.6rem; height: 2.6rem; fill: none; stroke: #f9861a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media screen and (max-width:800px) {
+  .cbox { margin-top: 4rem; padding: 2.8rem 2.2rem; }
+}
+@media screen and (max-width:600px) {
+  .cf-row2 { grid-template-columns: 1fr; }
+  .btn.cf-send { width: 100%; justify-self: stretch; }
+}
+@media screen and (max-width:800px) {
+  .connect-grid.connect-grid--social { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .connect-grid--social .connect-tile { padding: 1.6rem 3.2rem 1.6rem 1.6rem; }
+  .connect-grid--social .connect-tile__value { font-size: 1.5rem; }
+  .connect-grid--social .connect-tile__label { font-size: 1.05rem; letter-spacing: .18rem; }
+  .connect-grid--social .connect-tile__arrow { right: 1.2rem; }
+}

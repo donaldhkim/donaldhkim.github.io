@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /index%20copy.html
-Disallow: /styles.html
+Allow: /
 
 Sitemap: https://donaldhkim.com/sitemap.xml

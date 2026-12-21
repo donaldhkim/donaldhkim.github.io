@@ -4055,3 +4055,25 @@ html.no-csstransitions .hero-content {
     visibility: hidden;
   }
 }
+
+/* -------------------------------------------------------------------
+ * ## Press heading with "Forthcoming Books" beneath it
+ * ------------------------------------------------------------------- */
+h1.press-title {
+  margin-bottom: 0;
+}
+.press-sub {
+  font-family: "Gothic A1", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: #f9861a;
+  margin-top: .8rem;
+  margin-bottom: 0;
+}
+@media screen and (max-width:600px) {
+  .press-sub {
+    font-size: 1.2rem;
+  }
+}

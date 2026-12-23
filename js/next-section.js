@@ -66,16 +66,23 @@
 
     // Phones: the arrows fade out after a moment without scrolling, so they
     // don't sit on top of text while reading. Any scroll or touch brings them back.
-    const phone = window.matchMedia('(max-width: 800px)');
+    // Computers get the same fade; moving the mouse also brings them back,
+    // and they stay while the pointer rests on them.
     let idleTimer = null;
+    let hovering = false;
     function wake() {
         $wrap.removeClass('is-idle');
         clearTimeout(idleTimer);
-        if (phone.matches) idleTimer = setTimeout(function () { $wrap.addClass('is-idle'); }, 2500);
+        if (!hovering) idleTimer = setTimeout(function () { $wrap.addClass('is-idle'); }, 2500);
     }
 
     $(window).on('scroll resize load', update);
-    $(window).on('scroll touchstart', wake);
+    $(window).on('scroll touchstart mousemove', wake);
     $wrap.on('click', 'a', wake);
+    // Only real mouse pointers count as resting on the arrows, so a tap on a
+    // phone can't keep them from fading.
+    const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+    $wrap.on('mouseenter', function () { if (mouse.matches) { hovering = true; wake(); } });
+    $wrap.on('mouseleave', function () { hovering = false; wake(); });
     update();
 })(jQuery);

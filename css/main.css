@@ -4178,3 +4178,12 @@ h1.press-title {
   margin-right: .8rem;
   flex: none;
 }
+@media screen and (max-width:600px) {
+  .hero-social {
+    letter-spacing: .3em;
+    padding-right: 0;
+  }
+  .hero-social__icon {
+    margin-right: .6rem;
+  }
+}

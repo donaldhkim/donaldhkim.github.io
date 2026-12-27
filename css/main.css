@@ -4154,3 +4154,27 @@ h1.press-title {
   .connect-grid--social .connect-tile__label { font-size: 1.05rem; letter-spacing: .18rem; }
   .connect-grid--social .connect-tile__arrow { right: 1.2rem; }
 }
+
+/* -------------------------------------------------------------------
+ * ## social logos beside the intro links and in the contact tiles
+ * ------------------------------------------------------------------- */
+.hero-social a {
+  display: inline-flex;
+  align-items: center;
+}
+.hero-social__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: .8rem;
+  flex: none;
+}
+.connect-tile__label {
+  display: flex;
+  align-items: center;
+}
+.connect-tile__icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: .8rem;
+  flex: none;
+}

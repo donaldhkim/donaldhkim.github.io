@@ -3685,7 +3685,7 @@ html.no-csstransitions .hero-content {
   font-size: 1.2rem;
   letter-spacing: .14rem;
 }
-@media screen and (max-width:1000px) {
+@media screen and (max-width:1200px) {
   .shelf__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -3694,6 +3694,9 @@ html.no-csstransitions .hero-content {
   .shelf__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 2rem;
+  }
+  .shelf__grid .book__title {
+    font-size: clamp(1.5rem, 4.2vw, 2rem);
   }
   .shelf__label span {
     display: block;

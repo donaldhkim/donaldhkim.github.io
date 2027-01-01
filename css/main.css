@@ -3640,8 +3640,70 @@ html.no-csstransitions .hero-content {
   margin-bottom: 2rem;
 }
 
+/* shelves by series (books grouped, 5 across on desktop) */
+.shelf {
+  margin-top: 2rem;
+}
+.shelf__label {
+  font-family: "Martel", serif;
+  font-size: 2.2rem;
+  line-height: 1.3;
+  margin: 4rem 0 0;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #b3c2c1;
+}
+.shelf__label span {
+  font-family: "Gothic A1", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: .1rem;
+  color: #7e7e7e;
+  margin-left: 1rem;
+}
+.shelf__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 3rem;
+}
+.shelf__grid .book {
+  border-top: 0;
+  padding-top: 2.4rem;
+}
+.shelf__grid .book__title {
+  font-size: 2rem;
+}
+.shelf__grid .book__sub {
+  font-size: 1.5rem;
+}
+.shelf__grid .book__buy {
+  padding: 1.2rem 1.4rem;
+  font-size: 1.2rem;
+  letter-spacing: .14rem;
+}
+.shelf__grid .book__pdf,
+.shelf__grid .book__soon {
+  font-size: 1.2rem;
+  letter-spacing: .14rem;
+}
+@media screen and (max-width:1000px) {
+  .shelf__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media screen and (max-width:600px) {
+  .shelf__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+  .shelf__label span {
+    display: block;
+    margin: .4rem 0 0;
+  }
+}
+
 /* line up ISBN, buttons and links across the cards in a row */
-.books > .column {
+.books > .column,
+.shelf__grid > .book {
   display: flex;
 }
 

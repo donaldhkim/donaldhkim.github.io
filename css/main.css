@@ -3627,6 +3627,39 @@ html.no-csstransitions .hero-content {
   padding-bottom: .2rem;
 }
 
+.book__soon {
+  font-family: "Gothic A1", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .2rem;
+  color: #7e7e7e;
+  border: 1px solid #b3c2c1;
+  padding: 1.3rem 2.2rem;
+  margin-bottom: 2rem;
+}
+
+/* line up ISBN, buttons and links across the cards in a row */
+.books > .column {
+  display: flex;
+}
+
+.book {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.book__cover {
+  align-self: stretch;
+}
+
+.book__isbn {
+  margin-top: auto;
+}
+
 @media screen and (max-width:800px) {
   .book__cover {
     max-width: 240px;
